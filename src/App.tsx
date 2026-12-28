@@ -8,6 +8,11 @@ import { ProductSelector } from "./components/ProductSelector";
 import { OrderSummary } from "./components/OrderSummary";
 import { CheckoutForm } from "./components/CheckoutForm";
 import { PaymentStatusView } from "./components/PaymentStatusView";
+import { LandingHeader } from "./components/landing/LandingHeader";
+import { HeroSection } from "./components/landing/HeroSection";
+import { FeaturesSection } from "./components/landing/FeaturesSection";
+import { PricingSection } from "./components/landing/PricingSection";
+import { FaqSection } from "./components/landing/FaqSection";
 
 const gateway = createPaymentGateway();
 
@@ -18,63 +23,81 @@ export default function App() {
     checkout.state.status,
   );
 
+  function chooseProduct(nextProduct: Product) {
+    setProduct(nextProduct);
+    checkout.reset();
+    const checkoutSection = document.getElementById("checkout");
+    if (typeof checkoutSection?.scrollIntoView === "function") {
+      checkoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   return (
     <>
       {gateway.mode === "mock" && <DemoModeBanner />}
-      <header className="site-header">
-        <div className="container header-inner">
-          <span className="brand-mark">CaixaClara</span>
-          <span className="secure-label">Checkout seguro</span>
-        </div>
-      </header>
-      <main className="container page">
-        <div className="intro">
-          <p className="eyebrow">Organize seu negócio com clareza</p>
-          <h1>Escolha o pacote ideal para suas finanças.</h1>
-          <p>
-            Tenha ferramentas práticas para acompanhar seu caixa, suas metas e
-            seus impostos.
-          </p>
-        </div>
-        {hasResult && checkout.state.result ? (
-          <PaymentStatusView
-            result={checkout.state.result}
-            onReset={checkout.reset}
-          />
-        ) : (
-          <div className="checkout-grid">
-            <section>
-              <ProductSelector
-                products={products}
-                selectedId={product?.id}
-                onSelect={setProduct}
+      <LandingHeader />
+      <main>
+        <HeroSection />
+        <FeaturesSection />
+        <PricingSection products={products} onChoose={chooseProduct} />
+        <section id="checkout" className="checkout-section anchor-section">
+          <div className="container">
+            <div className="section-heading checkout-heading">
+              <p className="eyebrow">Finalizar compra</p>
+              <h2>Seu próximo passo começa aqui.</h2>
+              <p>Escolha um pacote ou revise os dados antes de concluir.</p>
+            </div>
+            {hasResult && checkout.state.result ? (
+              <PaymentStatusView
+                result={checkout.state.result}
+                onReset={checkout.reset}
               />
-              {product ? (
-                <CheckoutForm
-                  product={product}
-                  busy={checkout.isBusy}
-                  mode={gateway.mode}
-                  onSubmit={(buyer) =>
-                    checkout.submitPayment({
-                      product,
-                      buyer,
-                      totalCents: product.priceCents,
-                    })
-                  }
-                />
-              ) : (
-                <p className="empty-note">
-                  Selecione um pacote acima para liberar o pagamento.
-                </p>
-              )}
-            </section>
-            <OrderSummary product={product} />
+            ) : (
+              <div className="checkout-grid">
+                <section>
+                  <ProductSelector
+                    products={products}
+                    selectedId={product?.id}
+                    onSelect={setProduct}
+                  />
+                  {product ? (
+                    <CheckoutForm
+                      product={product}
+                      busy={checkout.isBusy}
+                      mode={gateway.mode}
+                      onSubmit={(buyer) =>
+                        checkout.submitPayment({
+                          product,
+                          buyer,
+                          totalCents: product.priceCents,
+                        })
+                      }
+                    />
+                  ) : (
+                    <p className="empty-note">
+                      Selecione um pacote acima para liberar o pagamento.
+                    </p>
+                  )}
+                </section>
+                <OrderSummary product={product} />
+              </div>
+            )}
           </div>
-        )}
+        </section>
+        <FaqSection />
       </main>
-      <footer className="footer">
-        CaixaClara · Compra única, sem frete
-        {gateway.mode === "mock" && " · Modo demonstração, sem cobrança real"}
+      <footer className="footer landing-footer">
+        <div className="container footer-inner">
+          <span>CaixaClara · Compra única, sem frete</span>
+          <nav aria-label="Links rápidos do rodapé">
+            <a href="#recursos">Recursos</a>
+            <a href="#pacotes">Pacotes</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          {gateway.mode === "mock" && (
+            <small>Modo demonstração, sem cobrança real</small>
+          )}
+        </div>
       </footer>
     </>
   );
