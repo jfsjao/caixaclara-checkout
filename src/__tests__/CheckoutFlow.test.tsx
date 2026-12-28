@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import App from "../App";
@@ -24,6 +24,34 @@ describe("fluxo do checkout CaixaClara", () => {
     expect(
       screen.getByText("Selecione um pacote para ver o que está incluído."),
     ).toBeInTheDocument();
+  });
+
+  it("seleciona o pacote Completo pela vitrine", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole("button", { name: "Escolher Completo" }));
+
+    expect(
+      screen.getByRole("heading", { name: "Completo", level: 2 }),
+    ).toBeInTheDocument();
+    const summary = screen.getByRole("complementary", {
+      name: "Resumo do pedido",
+    });
+    expect(
+      within(summary).getByText("Projeção de impostos (DAS)"),
+    ).toBeInTheDocument();
+  });
+
+  it("exibe a resposta ao abrir uma pergunta do FAQ", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByText("É assinatura ou compra única?"));
+
+    expect(
+      screen.getByText(/É uma compra única\. Você não precisa contratar/),
+    ).toBeVisible();
   });
 
   it("mostra erros de validação na tela", async () => {
@@ -73,11 +101,14 @@ describe("fluxo do checkout CaixaClara", () => {
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
 
+    const summary = screen.getByRole("complementary", {
+      name: "Resumo do pedido",
+    });
     expect(
-      screen.getByRole("heading", { name: "Essencial" }),
+      within(summary).getByRole("heading", { name: "Essencial" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Planilha automática de fluxo de caixa"),
+      within(summary).getByText("Planilha automática de fluxo de caixa"),
     ).toBeInTheDocument();
   });
 
