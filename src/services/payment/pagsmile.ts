@@ -1,5 +1,4 @@
 import { onlyDigits } from "../../utils/format";
-import type { PaymentRequest } from "../../types/checkout";
 import type { PaymentGateway } from "./types";
 
 const SDK_URL =
