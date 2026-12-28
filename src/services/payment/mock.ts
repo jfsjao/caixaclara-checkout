@@ -2,7 +2,7 @@ import type { PaymentGateway } from "./types";
 import type { PaymentRequest, MockOutcome } from "../../types/checkout";
 
 const messages: Record<MockOutcome, string> = {
-  succeeded: "Pagamento aprovado no modo demonstração.",
+  succeeded: "Simulação local concluída (nenhuma cobrança foi realizada).",
   initiated: "Pagamento iniciado. Aguardando confirmação.",
   cancelled: "O pagamento foi cancelado.",
   failed: "Não foi possível concluir o pagamento.",

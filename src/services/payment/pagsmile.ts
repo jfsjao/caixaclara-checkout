@@ -1,3 +1,4 @@
+import { onlyDigits } from "../../utils/format";
 import type { PaymentRequest } from "../../types/checkout";
 import type { PaymentGateway } from "./types";
 
@@ -6,19 +7,30 @@ const SDK_URL =
 const SDK_TIMEOUT_MS = 10_000;
 
 interface PagsmileClient {
+  createOrder?: (request: PagsmileOrderPayload) => Promise<unknown>;
+}
+
+interface PagsmileSdk {
   setPublishableKey: (options: {
     app_id: string;
     public_key: string;
     env: string;
     region_code: string;
     prepay_id: string;
-  }) => void;
-  createOrder?: (request: PaymentRequest) => Promise<unknown>;
+  }) => Promise<PagsmileClient>;
+}
+
+interface PagsmileOrderPayload {
+  email: string;
+  phone: string;
+  payer_id: string;
+  product_name: string;
+  amount: number;
 }
 
 declare global {
   interface Window {
-    Pagsmile?: PagsmileClient;
+    Pagsmile?: PagsmileSdk;
   }
 }
 
@@ -53,6 +65,7 @@ function loadSdk() {
     const timeout = window.setTimeout(() => {
       script.removeEventListener("load", onLoad);
       script.removeEventListener("error", onError);
+      script.remove();
       reject(new Error("Tempo esgotado ao carregar o SDK da Pagsmile."));
     }, SDK_TIMEOUT_MS);
 
@@ -65,6 +78,7 @@ function loadSdk() {
 
     function onError() {
       window.clearTimeout(timeout);
+      script.remove();
       reject(new Error("Não foi possível carregar o SDK da Pagsmile."));
     }
 
@@ -109,7 +123,7 @@ export function createPagsmileGateway(config: PagsmileConfig): PaymentGateway {
         };
       }
 
-      client.setPublishableKey({
+      const clientInstance = await client.setPublishableKey({
         app_id: config.appId!,
         public_key: config.publicKey!,
         env: config.environment,
@@ -117,7 +131,7 @@ export function createPagsmileGateway(config: PagsmileConfig): PaymentGateway {
         prepay_id: config.prepayId!,
       });
 
-      if (!client.createOrder) {
+      if (!clientInstance.createOrder) {
         return {
           status: "failed",
           mode: "sandbox",
@@ -127,7 +141,15 @@ export function createPagsmileGateway(config: PagsmileConfig): PaymentGateway {
         };
       }
 
-      const response = await client.createOrder(request);
+      // Confirme postal_code, installments e campos de cartão conforme a modalidade Sandbox.
+      const payload: PagsmileOrderPayload = {
+        email: request.buyer.email,
+        phone: onlyDigits(request.buyer.phone),
+        payer_id: onlyDigits(request.buyer.cpf),
+        product_name: request.product.name,
+        amount: request.totalCents / 100,
+      };
+      const response = await clientInstance.createOrder(payload);
       const responseStatus =
         typeof response === "object" &&
         response !== null &&

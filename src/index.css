@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Public Sans", system-ui, sans-serif;
-  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Arial Black", Arial, sans-serif;
   --color-brand: #02603e;
   --color-brand-strong: #003f2a;
   --color-accent: #ff751f;
