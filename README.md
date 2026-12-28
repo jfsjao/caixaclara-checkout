@@ -116,7 +116,11 @@ Por isso, a arquitetura separa a integração atrás da interface `PaymentGatewa
 npm run test
 ```
 
-Atualmente cobre validação de CPF, formatação de moeda em centavos (`formatCurrencyBRL`) e regras do schema Zod (`src/__tests__/checkoutSchema.test.ts`).
+As 3 suítes atuais somam 18 testes:
+
+- `src/__tests__/checkoutSchema.test.ts`: CPF, formatação de moeda e schema Zod.
+- `src/__tests__/useCheckout.test.ts`: transições, erro do adapter, clique duplo, configuração e reset.
+- `src/__tests__/CheckoutFlow.test.tsx`: estado vazio, validação, sucesso, falha com retry, cancelamento e pagamento iniciado.
 
 ---
 
