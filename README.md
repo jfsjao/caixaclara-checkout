@@ -123,7 +123,7 @@ Por isso, a arquitetura separa a integração atrás da interface `PaymentGatewa
 npm run test
 ```
 
-As 5 suítes atuais somam 32 testes:
+As 5 suítes atuais somam 33 testes:
 
 - `src/__tests__/checkoutSchema.test.ts`: CPF, formatação de moeda e schema Zod.
 - `src/__tests__/useCheckout.test.ts`: transições, erro do adapter, clique duplo, configuração e reset.
