@@ -137,7 +137,7 @@ As 5 suítes atuais somam 32 testes:
 
 - **Ferramentas utilizadas:**
   - **Antigravity / Gemini:** planejamento da arquitetura, definição do roadmap, revisão de código e estruturação da documentação.
-  - **Codex:** geração inicial do scaffold Vite/React/TypeScript, componentes, validação Zod, camada de pagamento em modo demonstração e primeiros testes unitários.
+  - **Codex:** geração inicial do scaffold Vite/React/TypeScript, componentes, validação Zod, camada de pagamento e testes automatizados.
 - **Como foi revisado, validado e testado:** Antigravity/Gemini ajudou a planejar e revisar a solução; Codex implementou e testou os módulos. A validação inclui revisão da fronteira de segurança client-side, Vitest/React Testing Library e build TypeScript/Vite.
 
 ---

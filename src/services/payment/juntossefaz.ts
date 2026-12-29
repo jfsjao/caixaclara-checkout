@@ -92,7 +92,9 @@ export function mapJuntosSeFazResponse(
     failed: "failed",
   };
   const status =
-    statusCode === 201 ? statusMap[response.status || "pending"] : undefined;
+    statusCode === 201
+      ? (statusMap[response.status || "pending"] ?? "initiated")
+      : undefined;
 
   if (!status) {
     return {

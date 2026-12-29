@@ -43,8 +43,9 @@ export function PaymentStatusView({ result, onReset }: PaymentStatusViewProps) {
         document.execCommand?.("copy");
         textarea.remove();
       }
-    } finally {
       setCopied(true);
+    } catch {
+      setCopied(false);
     }
   }
 
