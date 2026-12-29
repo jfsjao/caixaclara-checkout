@@ -1,11 +1,10 @@
-import { ArrowRight, BarChart3 } from "lucide-react";
+import { BookOpen } from "lucide-react";
 
 export function HeroSection() {
   return (
     <section id="inicio" className="landing-hero anchor-section">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Clareza para o seu negócio</p>
           <h1>Organize o caixa do MEI sem planilhas confusas.</h1>
           <p className="hero-description">
             O CaixaClara reúne ferramentas práticas para acompanhar entradas,
@@ -13,7 +12,7 @@ export function HeroSection() {
           </p>
           <div className="hero-actions">
             <a className="landing-cta" href="#pacotes">
-              Ver pacotes <ArrowRight aria-hidden="true" size={18} />
+              Ver pacotes
             </a>
             <a className="landing-link" href="#checkout">
               Ir para o checkout
@@ -21,41 +20,53 @@ export function HeroSection() {
           </div>
         </div>
         <div
-          className="dashboard-preview"
-          aria-label="Exemplo ilustrativo do painel financeiro"
+          className="ledger-preview"
+          aria-label="Exemplo ilustrativo de livro-caixa"
         >
-          <div className="dashboard-topline">
-            <span>
-              <BarChart3 aria-hidden="true" size={18} /> CaixaClara
-            </span>
-            <small>Este mês</small>
-          </div>
-          <div className="dashboard-balance">
-            <small>Saldo disponível</small>
-            <strong>R$ 4.280,00</strong>
-          </div>
-          <div className="dashboard-metrics">
+          <div className="ledger-heading">
             <div>
-              <small>Entradas</small>
-              <strong>R$ 6.840,00</strong>
+              <BookOpen aria-hidden="true" size={18} />
+              <strong>Livro-caixa</strong>
             </div>
-            <div>
-              <small>Saídas</small>
-              <strong>R$ 2.560,00</strong>
-            </div>
+            <span>Junho de 2025</span>
           </div>
-          <div className="dashboard-goal">
-            <div>
-              <span>Meta mensal</span>
-              <strong>72%</strong>
-            </div>
-            <span className="goal-track">
-              <span />
-            </span>
-          </div>
-          <small className="dashboard-caption">
-            Exemplo ilustrativo do painel
-          </small>
+          <table className="ledger-table">
+            <caption>Exemplo ilustrativo</caption>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Lançamento</th>
+                <th>Tipo</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>02/06</td>
+                <td>Projeto de identidade</td>
+                <td>Entrada</td>
+                <td>R$ 1.800,00</td>
+              </tr>
+              <tr>
+                <td>05/06</td>
+                <td>Internet e telefone</td>
+                <td>Saída</td>
+                <td>R$ 120,00</td>
+              </tr>
+              <tr>
+                <td>09/06</td>
+                <td>Material de trabalho</td>
+                <td>Saída</td>
+                <td>R$ 240,00</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th colSpan={3}>Saldo do período</th>
+                <th>R$ 1.440,00</th>
+              </tr>
+            </tfoot>
+          </table>
         </div>
       </div>
     </section>
