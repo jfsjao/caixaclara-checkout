@@ -16,7 +16,9 @@ describe("payment gateway factory", () => {
 
     expect(gateway.mode).toBe("sandbox");
     expect(gateway.requiresSdkLoad).toBe(false);
-    expect(gateway.configurationError).toContain("ainda não foi implementado");
+    expect(gateway.providerName).toBe("Juntos Se Faz (Staging)");
+    expect(gateway.configurationError).toContain("Bearer token privado");
+    expect(gateway.configurationError).toContain("CORS");
   });
 
   it("reports missing public Pagsmile configuration", () => {

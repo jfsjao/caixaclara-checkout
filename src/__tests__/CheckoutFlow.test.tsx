@@ -127,5 +127,11 @@ describe("fluxo do checkout CaixaClara", () => {
     await user.click(screen.getByRole("button", { name: /Pagar/ }));
 
     await waitFor(() => expect(screen.getByText(title)).toBeInTheDocument());
+
+    if (outcome === "initiated") {
+      expect(
+        screen.getByText(/SIMULATED_PIX_NOT_PAYABLE_/),
+      ).toBeInTheDocument();
+    }
   });
 });
