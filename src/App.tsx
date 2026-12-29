@@ -54,11 +54,11 @@ export default function App() {
 
   return (
     <>
-      {gateway.mode === "mock" && <DemoModeBanner />}
-      <LandingHeader />
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
+      {gateway.mode === "mock" && <DemoModeBanner />}
+      <LandingHeader />
       <main id="conteudo">
         <HeroSection />
         <FeaturesSection mode={gateway.mode} />

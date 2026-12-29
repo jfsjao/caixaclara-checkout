@@ -58,7 +58,7 @@ export function CheckoutForm({
           aria-invalid={Boolean(errors.fullName)}
           aria-describedby={errors.fullName ? "fullName-error" : undefined}
           aria-errormessage={errors.fullName ? "fullName-error" : undefined}
-          placeholder="João da Silva…"
+          placeholder="João da Silva"
         />
         {errors.fullName && (
           <small id="fullName-error">{errors.fullName.message}</small>
@@ -75,7 +75,7 @@ export function CheckoutForm({
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
           aria-errormessage={errors.email ? "email-error" : undefined}
-          placeholder="voce@email.com…"
+          placeholder="voce@email.com"
         />
         {errors.email && <small id="email-error">{errors.email.message}</small>}
       </label>
@@ -86,7 +86,7 @@ export function CheckoutForm({
             id="cpf"
             autoComplete="off"
             inputMode="numeric"
-            placeholder="000.000.000-00…"
+            placeholder="000.000.000-00"
             aria-invalid={Boolean(errors.cpf)}
             aria-describedby={errors.cpf ? "cpf-error" : undefined}
             aria-errormessage={errors.cpf ? "cpf-error" : undefined}
@@ -105,7 +105,7 @@ export function CheckoutForm({
             id="phone"
             autoComplete="tel"
             inputMode="numeric"
-            placeholder="(00) 00000-0000…"
+            placeholder="(00) 00000-0000"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
             aria-errormessage={errors.phone ? "phone-error" : undefined}
@@ -128,7 +128,7 @@ export function CheckoutForm({
             id="pix"
             type="radio"
             value="pix"
-            {...register("paymentMethod")}
+            {...register("paymentMethod", { onChange: draftChange })}
           />{" "}
           Pix
         </label>
@@ -137,7 +137,7 @@ export function CheckoutForm({
             id="card"
             type="radio"
             value="card"
-            {...register("paymentMethod")}
+            {...register("paymentMethod", { onChange: draftChange })}
           />{" "}
           Cartão
         </label>
@@ -145,7 +145,10 @@ export function CheckoutForm({
       {mode === "mock" && (
         <label htmlFor="mockOutcome">
           Retorno da demonstração
-          <select id="mockOutcome" {...register("mockOutcome")}>
+          <select
+            id="mockOutcome"
+            {...register("mockOutcome", { onChange: draftChange })}
+          >
             <option value="succeeded">Sucesso</option>
             <option value="initiated">Iniciado / pendente</option>
             <option value="cancelled">Cancelado</option>

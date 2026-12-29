@@ -69,7 +69,7 @@ h3 {
   background: white;
   padding: 0.75rem 1rem;
   color: var(--color-brand-strong);
-  font-weight: 800;
+  font-weight: 700;
 }
 .skip-link:focus-visible {
   transform: translateY(0);
@@ -109,7 +109,7 @@ h3 {
 .landing-link {
   color: var(--color-muted);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
 }
 .landing-nav a:hover,
@@ -126,7 +126,7 @@ h3 {
   background: var(--color-accent);
   padding-inline: 1.1rem;
   color: #152019;
-  font-weight: 900;
+  font-weight: 700;
   text-decoration: none;
 }
 .landing-cta-small {
@@ -191,7 +191,7 @@ h3 {
 }
 .dashboard-topline span {
   gap: 0.4rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .dashboard-topline small,
 .dashboard-balance small,
@@ -379,7 +379,7 @@ h3 {
   padding: 0.25rem 0.55rem;
   color: #b64910;
   font-size: 0.7rem;
-  font-weight: 900;
+  font-weight: 700;
 }
 .pricing-card h3 {
   margin: 0;
@@ -449,7 +449,7 @@ h3 {
 .faq-list summary {
   color: var(--color-brand-strong);
   cursor: pointer;
-  font-weight: 800;
+  font-weight: 700;
 }
 .faq-list details p {
   max-width: 46rem;
@@ -520,7 +520,7 @@ h3 {
   margin: 0 0 0.65rem;
   color: var(--color-brand);
   font-size: 0.7rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -561,7 +561,7 @@ h1 {
   padding: 0;
   color: var(--color-brand-strong);
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight: 700;
 }
 .product-card {
   display: flex;
@@ -598,7 +598,7 @@ h1 {
   color: #b64910;
   font-size: 0.65rem;
   font-style: normal;
-  font-weight: 800;
+  font-weight: 700;
 }
 .product-card small,
 .summary p {
@@ -625,7 +625,7 @@ h1 {
   gap: 0.35rem;
   color: var(--color-brand-strong);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .checkout-form input,
 .checkout-form select {
@@ -660,7 +660,7 @@ h1 {
   margin-bottom: 0.35rem;
   color: var(--color-brand-strong);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .choice {
   display: inline-flex !important;
@@ -680,7 +680,7 @@ h1 {
   padding-inline: 1.1rem;
   color: #152019;
   cursor: pointer;
-  font-weight: 900;
+  font-weight: 700;
 }
 .button:disabled {
   cursor: wait;
@@ -738,7 +738,7 @@ h1 {
   display: block;
   margin: 1rem 0;
   color: var(--color-brand);
-  font-weight: 800;
+  font-weight: 700;
 }
 .footer {
   padding: 1.5rem;
@@ -797,12 +797,14 @@ body {
 
 .landing-header-inner {
   min-height: 4rem;
+  flex-wrap: wrap;
 }
 
 .landing-nav {
   display: flex;
   order: 3;
   width: 100%;
+  flex-wrap: wrap;
   justify-content: space-between;
   border-top: 1px solid var(--color-border);
   padding-block: 0.15rem;
@@ -971,7 +973,7 @@ body {
   border: 2px solid var(--color-brand);
   border-radius: 0.35rem;
   background: #d5e8da;
-  padding: 1.5rem;
+  padding: 3.25rem 1.5rem 1.5rem;
 }
 
 .pricing-card h3,
@@ -1113,6 +1115,26 @@ body {
 .eyebrow {
   letter-spacing: normal;
   text-transform: none;
+}
+
+.product-list legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.ledger-table tfoot tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.ledger-table tfoot .ledger-total-label {
+  grid-column: 1;
+}
+
+.ledger-table tfoot th:last-child {
+  grid-column: 2;
 }
 
 @media (min-width: 700px) {

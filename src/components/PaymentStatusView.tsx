@@ -45,16 +45,19 @@ export function PaymentStatusView({ result, onReset }: PaymentStatusViewProps) {
         await navigator.clipboard.writeText(result.pixCode);
       } else {
         const textarea = document.createElement("textarea");
-        textarea.value = result.pixCode;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        if (!document.execCommand?.("copy")) {
-          throw new Error("Clipboard indisponível");
+        try {
+          textarea.value = result.pixCode;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          if (!document.execCommand?.("copy")) {
+            throw new Error("Clipboard indisponível");
+          }
+        } finally {
+          textarea.remove();
         }
-        textarea.remove();
       }
       setCopied(true);
     } catch {
