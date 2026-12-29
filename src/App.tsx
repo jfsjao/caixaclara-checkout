@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { products } from "./data/products";
+import type { CheckoutSchemaInput } from "./schemas/checkout";
 import type { Product } from "./types/checkout";
 import { createPaymentGateway } from "./services/payment";
 import { useCheckout } from "./hooks/useCheckout";
@@ -18,6 +19,7 @@ const gateway = createPaymentGateway();
 
 export default function App() {
   const [product, setProduct] = useState<Product>();
+  const [buyerDraft, setBuyerDraft] = useState<CheckoutSchemaInput>();
   const checkout = useCheckout(gateway);
   const hasResult = ["initiated", "succeeded", "cancelled", "failed"].includes(
     checkout.state.status,
@@ -25,6 +27,7 @@ export default function App() {
 
   function chooseProduct(nextProduct: Product) {
     setProduct(nextProduct);
+    setBuyerDraft(undefined);
     checkout.reset();
     const checkoutSection = document.getElementById("checkout");
     if (typeof checkoutSection?.scrollIntoView === "function") {
@@ -38,18 +41,31 @@ export default function App() {
     }
   }
 
+  function submitCheckout(buyer: CheckoutSchemaInput) {
+    if (!product) return;
+
+    setBuyerDraft(buyer);
+    checkout.submitPayment({
+      product,
+      buyer,
+      totalCents: product.priceCents,
+    });
+  }
+
   return (
     <>
       {gateway.mode === "mock" && <DemoModeBanner />}
       <LandingHeader />
-      <main>
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+      <main id="conteudo">
         <HeroSection />
         <FeaturesSection mode={gateway.mode} />
         <PricingSection products={products} onChoose={chooseProduct} />
         <section id="checkout" className="checkout-section anchor-section">
           <div className="container">
             <div className="section-heading checkout-heading">
-              <p className="eyebrow">Finalizar compra</p>
               <h2>Seu próximo passo começa aqui.</h2>
               <p>Escolha um pacote ou revise os dados antes de concluir.</p>
             </div>
@@ -71,13 +87,9 @@ export default function App() {
                       product={product}
                       busy={checkout.isBusy}
                       mode={gateway.mode}
-                      onSubmit={(buyer) =>
-                        checkout.submitPayment({
-                          product,
-                          buyer,
-                          totalCents: product.priceCents,
-                        })
-                      }
+                      initialValues={buyerDraft}
+                      onDraftChange={setBuyerDraft}
+                      onSubmit={submitCheckout}
                     />
                   ) : (
                     <p className="empty-note">
@@ -94,7 +106,7 @@ export default function App() {
       </main>
       <footer className="footer landing-footer">
         <div className="container footer-inner">
-          <span>CaixaClara · Compra única, sem frete</span>
+          <span>CaixaClara — compra única, sem frete</span>
           <nav aria-label="Links rápidos do rodapé">
             <a href="#recursos">Recursos</a>
             <a href="#pacotes">Pacotes</a>

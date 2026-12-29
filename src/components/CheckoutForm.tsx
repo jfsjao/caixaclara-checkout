@@ -9,6 +9,8 @@ interface CheckoutFormProps {
   product: Product;
   busy: boolean;
   mode: "mock" | "sandbox";
+  initialValues?: CheckoutSchemaInput;
+  onDraftChange?: (data: CheckoutSchemaInput) => void;
   onSubmit: (data: CheckoutSchemaInput) => void;
 }
 
@@ -16,16 +18,29 @@ export function CheckoutForm({
   product,
   busy,
   mode,
+  initialValues,
+  onDraftChange,
   onSubmit,
 }: CheckoutFormProps) {
   const {
     register,
+    getValues,
     handleSubmit,
     formState: { errors },
   } = useForm<CheckoutSchemaInput>({
     resolver: zodResolver(checkoutSchema),
-    defaultValues: { paymentMethod: "pix", mockOutcome: "succeeded" },
+    defaultValues: {
+      paymentMethod: "pix",
+      mockOutcome: "succeeded",
+      ...initialValues,
+    },
   });
+
+  function draftChange() {
+    if (onDraftChange) {
+      onDraftChange(getValues());
+    }
+  }
 
   return (
     <form
@@ -38,10 +53,12 @@ export function CheckoutForm({
         Nome completo
         <input
           id="fullName"
-          {...register("fullName")}
+          autoComplete="name"
+          {...register("fullName", { onChange: draftChange })}
           aria-invalid={Boolean(errors.fullName)}
           aria-describedby={errors.fullName ? "fullName-error" : undefined}
-          placeholder="João da Silva"
+          aria-errormessage={errors.fullName ? "fullName-error" : undefined}
+          placeholder="João da Silva…"
         />
         {errors.fullName && (
           <small id="fullName-error">{errors.fullName.message}</small>
@@ -52,10 +69,13 @@ export function CheckoutForm({
         <input
           id="email"
           type="email"
-          {...register("email")}
+          autoComplete="email"
+          spellCheck={false}
+          {...register("email", { onChange: draftChange })}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
-          placeholder="voce@email.com"
+          aria-errormessage={errors.email ? "email-error" : undefined}
+          placeholder="voce@email.com…"
         />
         {errors.email && <small id="email-error">{errors.email.message}</small>}
       </label>
@@ -64,12 +84,16 @@ export function CheckoutForm({
           CPF
           <input
             id="cpf"
-            placeholder="000.000.000-00"
+            autoComplete="off"
+            inputMode="numeric"
+            placeholder="000.000.000-00…"
             aria-invalid={Boolean(errors.cpf)}
             aria-describedby={errors.cpf ? "cpf-error" : undefined}
+            aria-errormessage={errors.cpf ? "cpf-error" : undefined}
             {...register("cpf", {
               onChange: (event) => {
                 event.target.value = maskCpf(event.target.value);
+                draftChange();
               },
             })}
           />
@@ -79,12 +103,16 @@ export function CheckoutForm({
           Telefone
           <input
             id="phone"
-            placeholder="(00) 00000-0000"
+            autoComplete="tel"
+            inputMode="numeric"
+            placeholder="(00) 00000-0000…"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
+            aria-errormessage={errors.phone ? "phone-error" : undefined}
             {...register("phone", {
               onChange: (event) => {
                 event.target.value = maskPhone(event.target.value);
+                draftChange();
               },
             })}
           />
@@ -125,6 +153,13 @@ export function CheckoutForm({
           </select>
         </label>
       )}
+      <div
+        className="mobile-order-note"
+        aria-label="Resumo do pacote selecionado"
+      >
+        <span>{product.name}</span>
+        <strong>{formatCurrencyBRL(product.priceCents)}</strong>
+      </div>
       <Button type="submit" isLoading={busy}>
         Pagar {formatCurrencyBRL(product.priceCents)}
       </Button>

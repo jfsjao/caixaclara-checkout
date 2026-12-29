@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CheckCircle2, CircleX, Clock3, TriangleAlert } from "lucide-react";
 import type { PaymentResult } from "../types/checkout";
 import { Button } from "./ui/Button";
 
@@ -10,7 +11,16 @@ interface PaymentStatusViewProps {
 export function PaymentStatusView({ result, onReset }: PaymentStatusViewProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const isMock = result.mode === "mock";
+  const StatusIcon =
+    result.status === "succeeded"
+      ? CheckCircle2
+      : result.status === "initiated"
+        ? Clock3
+        : result.status === "cancelled"
+          ? CircleX
+          : TriangleAlert;
   const title =
     isMock && result.status === "succeeded"
       ? "Simulação concluída (sem cobrança)"
@@ -24,6 +34,7 @@ export function PaymentStatusView({ result, onReset }: PaymentStatusViewProps) {
   useEffect(() => {
     titleRef.current?.focus();
     setCopied(false);
+    setCopyError(false);
   }, [result]);
 
   async function copyPixCode() {
@@ -40,18 +51,21 @@ export function PaymentStatusView({ result, onReset }: PaymentStatusViewProps) {
         textarea.style.opacity = "0";
         document.body.appendChild(textarea);
         textarea.select();
-        document.execCommand?.("copy");
+        if (!document.execCommand?.("copy")) {
+          throw new Error("Clipboard indisponível");
+        }
         textarea.remove();
       }
       setCopied(true);
     } catch {
       setCopied(false);
+      setCopyError(true);
     }
   }
 
   return (
     <section className={`status status-${result.status}`} aria-live="polite">
-      <p className="eyebrow">{isMock ? "Simulação local" : "Pagamento"}</p>
+      <StatusIcon className="status-icon" aria-hidden="true" size={42} />
       <h2 ref={titleRef} tabIndex={-1}>
         {title}
       </h2>
@@ -69,6 +83,11 @@ export function PaymentStatusView({ result, onReset }: PaymentStatusViewProps) {
           <Button type="button" onClick={copyPixCode}>
             {copied ? "Copiado!" : "Copiar código"}
           </Button>
+          {copyError && (
+            <small className="copy-feedback" aria-live="polite">
+              Não foi possível copiar. Selecione o código e copie manualmente.
+            </small>
+          )}
         </div>
       )}
       <Button onClick={onReset}>
