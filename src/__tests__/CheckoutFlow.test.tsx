@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import App from "../App";
 
 const validBuyer = async (user: ReturnType<typeof userEvent.setup>) => {
@@ -32,12 +32,12 @@ describe("fluxo do checkout CaixaClara", () => {
 
     await user.click(screen.getByRole("button", { name: "Escolher Completo" }));
 
-    expect(
-      screen.getByRole("heading", { name: "Completo", level: 2 }),
-    ).toBeInTheDocument();
     const summary = screen.getByRole("complementary", {
       name: "Resumo do pedido",
     });
+    expect(
+      within(summary).getByRole("heading", { name: "Completo", level: 3 }),
+    ).toBeInTheDocument();
     expect(
       within(summary).getByText("Projeção de impostos (DAS)"),
     ).toBeInTheDocument();
@@ -110,6 +110,8 @@ describe("fluxo do checkout CaixaClara", () => {
     expect(
       within(summary).getByText("Planilha automática de fluxo de caixa"),
     ).toBeInTheDocument();
+    expect(screen.getByLabelText("Nome completo")).toHaveValue("João Silva");
+    expect(screen.getByLabelText("E-mail")).toHaveValue("joao@example.com");
   });
 
   it.each([
@@ -132,6 +134,31 @@ describe("fluxo do checkout CaixaClara", () => {
       expect(
         screen.getByText(/SIMULATED_PIX_NOT_PAYABLE_/),
       ).toBeInTheDocument();
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn().mockRejectedValue(new Error("blocked")) },
+      });
+      await user.click(screen.getByRole("button", { name: "Copiar código" }));
+      expect(screen.getByText(/Não foi possível copiar/)).toBeInTheDocument();
     }
+  });
+
+  it("preserva os dados ao voltar depois de cancelado", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await choosePackage(user);
+    await validBuyer(user);
+    await user.selectOptions(
+      screen.getByLabelText("Retorno da demonstração"),
+      "cancelled",
+    );
+    await user.click(screen.getByRole("button", { name: /Pagar/ }));
+    await screen.findByText("Pagamento cancelado");
+    await user.click(
+      screen.getByRole("button", { name: "Voltar ao checkout" }),
+    );
+
+    expect(screen.getByLabelText("Nome completo")).toHaveValue("João Silva");
+    expect(screen.getByLabelText("Telefone")).toHaveValue("(16) 99999-9999");
   });
 });
