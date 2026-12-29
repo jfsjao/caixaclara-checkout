@@ -37,5 +37,6 @@ export interface PaymentResult {
   mode: "mock" | "sandbox";
   message: string;
   referenceId?: string;
+  pixCode?: string;
   code?: string;
 }

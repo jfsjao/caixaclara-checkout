@@ -15,11 +15,15 @@ export const mockGateway: PaymentGateway = {
   async pay(request: PaymentRequest) {
     await new Promise((resolve) => window.setTimeout(resolve, 700));
     const status = request.buyer.mockOutcome || "succeeded";
+    const referenceId = `DEMO-${Date.now()}`;
     return {
       status,
       mode: "mock",
       message: messages[status],
-      referenceId: `DEMO-${Date.now()}`,
+      referenceId,
+      ...(request.buyer.paymentMethod === "pix" && {
+        pixCode: `SIMULATED_PIX_NOT_PAYABLE_${referenceId}`,
+      }),
     };
   },
 };

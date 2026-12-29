@@ -16,9 +16,7 @@ export interface PaymentEnvironment {
 export const paymentEnv: PaymentEnvironment = {
   mode: mode === "sandbox" ? ("sandbox" as const) : ("mock" as const),
   provider:
-    provider === "juntossefaz"
-      ? ("juntossefaz" as const)
-      : ("pagsmile" as const),
+    provider === "pagsmile" ? ("pagsmile" as const) : ("juntossefaz" as const),
   pagsmile: {
     appId: import.meta.env.VITE_PAGSMILE_APP_ID,
     publicKey: import.meta.env.VITE_PAGSMILE_PUBLIC_KEY,
