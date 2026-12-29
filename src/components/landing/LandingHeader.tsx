@@ -1,4 +1,4 @@
-import { ArrowDown, ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 
 export function LandingHeader() {
   return (

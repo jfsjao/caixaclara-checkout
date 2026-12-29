@@ -28,7 +28,13 @@ export default function App() {
     checkout.reset();
     const checkoutSection = document.getElementById("checkout");
     if (typeof checkoutSection?.scrollIntoView === "function") {
-      checkoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      checkoutSection.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
     }
   }
 
@@ -38,7 +44,7 @@ export default function App() {
       <LandingHeader />
       <main>
         <HeroSection />
-        <FeaturesSection />
+        <FeaturesSection mode={gateway.mode} />
         <PricingSection products={products} onChoose={chooseProduct} />
         <section id="checkout" className="checkout-section anchor-section">
           <div className="container">

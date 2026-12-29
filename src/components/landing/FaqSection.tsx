@@ -17,7 +17,7 @@ const questions = [
   {
     question: "Por que aparece o aviso de modo demonstração?",
     answer:
-      "A criação do pedido Pagsmile exige um prepay_id gerado server-side com uma chave secreta. Como este projeto não possui back-end próprio, o modo demonstração permite testar a experiência sem expor segredos ou realizar cobranças.",
+      "A Juntos Se Faz exige um token Bearer privado e não oferece SDK client-side. Além disso, o endpoint foi verificado via OPTIONS e bloqueia CORS com same-origin. Como este projeto não possui back-end ou proxy, o modo demonstração permite testar a experiência sem expor segredos ou realizar cobranças.",
   },
 ];
 

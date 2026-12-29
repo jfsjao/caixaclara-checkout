@@ -18,7 +18,7 @@ const features = [
   },
 ];
 
-export function FeaturesSection() {
+export function FeaturesSection({ mode }: { mode: "mock" | "sandbox" }) {
   return (
     <section id="recursos" className="landing-section anchor-section">
       <div className="container">
@@ -57,7 +57,8 @@ export function FeaturesSection() {
             <li>
               <strong>3</strong>
               <span>
-                Receba o kit <small>(simulação local)</small>
+                Receba o kit{" "}
+                {mode === "mock" && <small>(simulação local)</small>}
               </span>
             </li>
           </ol>
