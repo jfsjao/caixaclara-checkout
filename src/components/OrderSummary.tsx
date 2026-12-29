@@ -9,7 +9,7 @@ export function OrderSummary({ product }: OrderSummaryProps) {
   if (!product) {
     return (
       <aside className="summary" aria-label="Resumo do pedido">
-        <p className="eyebrow">Resumo do pedido</p>
+        <h2>Resumo do pedido</h2>
         <p>Selecione um pacote para ver o que está incluído.</p>
       </aside>
     );
@@ -17,8 +17,8 @@ export function OrderSummary({ product }: OrderSummaryProps) {
 
   return (
     <aside className="summary" aria-label="Resumo do pedido">
-      <p className="eyebrow">Resumo do pedido</p>
-      <h2>{product.name}</h2>
+      <h2>Resumo do pedido</h2>
+      <h3>{product.name}</h3>
       <p>{product.description}</p>
       <ul className="summary-features">
         {product.features.map((feature) => (

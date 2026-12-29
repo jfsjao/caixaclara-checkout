@@ -8,6 +8,7 @@ export function LandingHeader() {
           className="landing-brand"
           href="#inicio"
           aria-label="CaixaClara — início"
+          translate="no"
         >
           CaixaClara
         </a>

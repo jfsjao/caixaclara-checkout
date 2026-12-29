@@ -1,4 +1,4 @@
-import { Check, ArrowRight } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Product } from "../../types/checkout";
 import { formatCurrencyBRL } from "../../utils/format";
 
@@ -15,7 +15,6 @@ export function PricingSection({ products, onChoose }: PricingSectionProps) {
     >
       <div className="container">
         <div className="section-heading">
-          <p className="eyebrow">Pacotes CaixaClara</p>
           <h2>Escolha o nível de clareza que combina com você.</h2>
           <p>Compra única, sem frete e sem assinatura mensal.</p>
         </div>
@@ -46,8 +45,7 @@ export function PricingSection({ products, onChoose }: PricingSectionProps) {
                 type="button"
                 onClick={() => onChoose(product)}
               >
-                Escolher {product.name}{" "}
-                <ArrowRight aria-hidden="true" size={17} />
+                Escolher {product.name}
               </button>
             </article>
           ))}

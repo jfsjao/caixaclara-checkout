@@ -30,7 +30,7 @@ export function ProductSelector({
             <strong>{product.name}</strong>
             {product.badge && <em>{product.badge}</em>}
             <small>{product.description}</small>
-            <small>{product.features.join(" · ")}</small>
+            <small>{product.features.join("  /  ")}</small>
           </span>
           <b>{formatCurrencyBRL(product.priceCents)}</b>
         </label>

@@ -23,7 +23,6 @@ export function FeaturesSection({ mode }: { mode: "mock" | "sandbox" }) {
     <section id="recursos" className="landing-section anchor-section">
       <div className="container">
         <div className="section-heading">
-          <p className="eyebrow">O que vem no kit</p>
           <h2>Menos improviso. Mais clareza para decidir.</h2>
           <p>
             Recursos diretos para cuidar da rotina financeira do seu negócio.

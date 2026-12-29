@@ -26,7 +26,6 @@ export function FaqSection() {
     <section id="faq" className="landing-section faq-section anchor-section">
       <div className="container faq-container">
         <div className="section-heading">
-          <p className="eyebrow">Dúvidas frequentes</p>
           <h2>Antes de começar</h2>
         </div>
         <div className="faq-list">
