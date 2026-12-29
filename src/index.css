@@ -1123,18 +1123,22 @@ body {
   margin-bottom: 0.5rem;
 }
 
-.ledger-table tfoot tr {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+.ledger-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 28%);
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-.ledger-table tfoot .ledger-total-label {
-  grid-column: 1;
-}
-
-.ledger-table tfoot th:last-child {
-  grid-column: 2;
+.ledger-total strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 @media (min-width: 700px) {

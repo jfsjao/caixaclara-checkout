@@ -60,15 +60,11 @@ export function HeroSection() {
                 <td>R$ 240,00</td>
               </tr>
             </tbody>
-            <tfoot>
-              <tr>
-                <th className="ledger-total-label" colSpan={3}>
-                  Saldo do período
-                </th>
-                <th>R$ 1.440,00</th>
-              </tr>
-            </tfoot>
           </table>
+          <div className="ledger-total">
+            <span>Saldo do período</span>
+            <strong>R$ 1.440,00</strong>
+          </div>
         </div>
       </div>
     </section>
