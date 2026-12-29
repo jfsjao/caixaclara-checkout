@@ -31,6 +31,7 @@ Demonstrar domínio de interface responsiva, acessibilidade, validação de dado
 ```text
 src/
 ├── components/
+│   ├── landing/             # Header, hero, recursos, pacotes e FAQ
 │   ├── ui/                  # Botão e primitivas reutilizáveis
 │   ├── DemoModeBanner.tsx   # Aviso explícito do modo demonstração
 │   ├── ProductSelector.tsx  # Seleção acessível de pacotes (radio)
@@ -40,7 +41,7 @@ src/
 ├── data/products.ts         # Catálogo estático (preços em centavos)
 ├── hooks/useCheckout.ts     # Máquina de estados (useReducer)
 ├── schemas/checkout.ts      # Schema Zod único
-├── services/payment/        # Camada de pagamento desacoplada (adapter + mock)
+├── services/payment/        # Juntos Se Faz, Pagsmile e mock desacoplados
 ├── types/checkout.ts        # Tipos de domínio e estados
 └── utils/format.ts          # Formatação BRL, máscaras e validação de CPF
 ```
@@ -84,29 +85,35 @@ Consulte [`.env.example`](./.env.example). Todas as variáveis expostas ao naveg
 | Variável                   | Descrição                                                                                  |
 | -------------------------- | ------------------------------------------------------------------------------------------ |
 | `VITE_PAYMENT_MODE`        | `mock` (demonstração local) ou `sandbox` (integração client-side em testes)                |
-| `VITE_PAYMENT_PROVIDER`    | `pagsmile` ou `juntossefaz`                                                                |
+| `VITE_PAYMENT_PROVIDER`    | `juntossefaz` (padrão) ou `pagsmile`                                                       |
 | `VITE_PAGSMILE_APP_ID`     | App ID público de Sandbox (quando aplicável)                                               |
 | `VITE_PAGSMILE_PUBLIC_KEY` | Chave pública de Sandbox (quando aplicável)                                                |
 | `VITE_PAGSMILE_ENV`        | Ambiente do SDK (`sandbox`)                                                                |
 | `VITE_PAGSMILE_REGION`     | Código de região (`BRA`)                                                                   |
 | `VITE_PAGSMILE_PREPAY_ID`  | Opcional: `prepay_id` gerado externamente no sandbox (evita expor `security_key` no front) |
 
+O adapter Juntos Se Faz não recebe token em `VITE_*`: o Bearer token é privado e não pode ser
+exposto no navegador.
+
 ---
 
 ## 5. Gateway escolhida e fluxo de pagamentos
 
-- **Gateway:** Pagsmile
-- **Recurso client-side:** SDK JavaScript carregado dinamicamente, usando somente credenciais públicas e `prepay_id` fornecido externamente no Sandbox.
-- **Cobranças no sandbox:** Nenhuma cobrança realizada neste repositório; o padrão local é o modo demonstração.
+- **Gateway principal:** Juntos Se Faz, em ambiente de staging simulado.
+- **API documentada:** `POST https://www.juntosefaz.com.br/gateway/api/v1/payments`, com payload em reais, moeda BRL, referência, método, descrição e dados básicos do comprador.
+- **Retorno documentado:** HTTP 201 com `id`, `status`, `environment: "staging"`, `simulated: true` e, no Pix, `pix_code` não pagável.
+- **Bloqueios comprovados:** a autenticação usa `Authorization: Bearer` com token privado; o `OPTIONS` retornou HTTP/2 401 sem `Access-Control-Allow-Origin`, com `cross-origin-resource-policy: same-origin`. Por isso, a chamada direta do navegador não é segura nem permitida neste front-end sem back-end/proxy.
+- **Cobranças:** Nenhuma cobrança realizada neste repositório; o padrão local é o modo demonstração.
 
 ### Limitação server-side e modo demonstração
 
-Na **Pagsmile**, tanto o SDK JavaScript (`Pagsmile.setPublishableKey`) quanto o checkout hospedado exigem um `prepay_id`, criado via `POST https://gateway-test.pagsmile.com/trade/create` com autenticação `Basic Base64($app_id:$security_key)`. Como a `security_key` é secreta, **essa operação não pode ser executada no navegador**.
+Na **Juntos Se Faz**, o endpoint de pagamentos exige `Authorization: Bearer SEU_TOKEN`. O token é privado e o endpoint bloqueia origem cruzada: o `OPTIONS` retornou HTTP/2 401, sem `Access-Control-Allow-Origin`, e `cross-origin-resource-policy: same-origin`. Portanto, **essa operação não pode ser executada diretamente no navegador**.
 
 Por isso, a arquitetura separa a integração atrás da interface `PaymentGateway` em `src/services/payment/`:
 
-- **`VITE_PAYMENT_MODE=sandbox`**: carrega apenas credenciais públicas e o `prepay_id` (gerado fora do front-end em ambiente de testes).
+- **`VITE_PAYMENT_MODE=sandbox`**: seleciona o adapter Juntos Se Faz, mas retorna uma configuração bloqueada no navegador, sem tentar expor token ou criar proxy implícito. Pagsmile continua disponível como opção secundária com credenciais públicas e `prepay_id` externo.
 - **`VITE_PAYMENT_MODE=mock`**: modo demonstração **claramente identificado na interface**, permitindo testar os estados `iniciado`, `sucesso`, `cancelado` e `falha` sem enviar cobrança nem simular uma aprovação real da gateway.
+- No fluxo Pix mock, o app exibe `SIMULATED_PIX_NOT_PAYABLE_<id>` para deixar explícito que o código não é pagável.
 
 ---
 
@@ -116,12 +123,13 @@ Por isso, a arquitetura separa a integração atrás da interface `PaymentGatewa
 npm run test
 ```
 
-As 4 suítes atuais somam 22 testes:
+As 5 suítes atuais somam 32 testes:
 
 - `src/__tests__/checkoutSchema.test.ts`: CPF, formatação de moeda e schema Zod.
 - `src/__tests__/useCheckout.test.ts`: transições, erro do adapter, clique duplo, configuração e reset.
 - `src/__tests__/CheckoutFlow.test.tsx`: estado vazio, validação, sucesso, falha com retry, cancelamento e pagamento iniciado.
 - `src/__tests__/paymentIndex.test.ts`: seleção de provider e erros de configuração do Sandbox.
+- `src/__tests__/juntossefaz.test.ts`: payload, respostas, erros HTTP e bloqueios do adapter Juntos Se Faz.
 
 ---
 
@@ -130,7 +138,7 @@ As 4 suítes atuais somam 22 testes:
 - **Ferramentas utilizadas:**
   - **Antigravity / Gemini:** planejamento da arquitetura, definição do roadmap, revisão de código e estruturação da documentação.
   - **Codex:** geração inicial do scaffold Vite/React/TypeScript, componentes, validação Zod, camada de pagamento em modo demonstração e primeiros testes unitários.
-- **Como foi revisado, validado e testado:** leitura dos módulos, revisão da fronteira de segurança client-side, testes automatizados com Vitest/React Testing Library e build TypeScript/Vite.
+- **Como foi revisado, validado e testado:** Antigravity/Gemini ajudou a planejar e revisar a solução; Codex implementou e testou os módulos. A validação inclui revisão da fronteira de segurança client-side, Vitest/React Testing Library e build TypeScript/Vite.
 
 ---
 
