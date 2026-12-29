@@ -457,9 +457,10 @@ h3 {
   color: var(--color-muted);
   line-height: 1.5;
 }
-.landing-footer {
+.footer.landing-footer {
   background: var(--color-brand-strong);
-  color: rgb(255 255 255 / 80%);
+  color: rgb(255 255 255 / 90%);
+  text-align: left;
 }
 .footer-inner {
   display: grid;
@@ -478,7 +479,7 @@ h3 {
   text-decoration: none;
 }
 .footer-inner small {
-  color: rgb(255 255 255 / 65%);
+  color: rgb(255 255 255 / 82%);
 }
 .demo-banner {
   padding: 0.7rem 1rem;
