@@ -1,8 +1,8 @@
-# CaixaClara — Checkout Front-end
+# CaixaClara: Checkout Front-end
 
 Aplicação front-end responsiva de checkout para o **CaixaClara** (kit digital de controle financeiro para MEI e autônomos, em compra única), desenvolvida para o desafio técnico de **Desenvolvedor Front-end Júnior**.
 
-O foco é a experiência completa no navegador: apresentação dos pacotes, resumo de pedido, formulário validado, feedbacks visuais de carregamento/erro/resultado e camada de pagamento desacoplada — sem back-end próprio.
+O foco é a experiência completa no navegador: apresentação dos pacotes, resumo de pedido, formulário validado, feedbacks visuais de carregamento/erro/resultado e camada de pagamento desacoplada, sem back-end próprio.
 
 ---
 
@@ -144,5 +144,5 @@ As 5 suítes atuais somam 33 testes:
 
 ## 8. Links
 
-- **Aplicação hospedada:** `<preencher após deploy na Vercel/Netlify>`
+- **Aplicação hospedada:** [caixaclara-checkout.vercel.app](https://caixaclara-checkout.vercel.app)
 - **API hospedada:** Não aplicável (aplicação 100% front-end).
